@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundrly Business Consultancy | Growth starts here</title>
+<meta name="claude:search" content="A formal one-page website for Foundrly Business Consultancy, an indenting agent for the import and export of non-ferrous metals. The hero shows the company logo assembling from its pieces in 3D. Ivory and graphite page with copper accents, purple headings and an orange call to action, photos of port, scrap yard, inspection and loading, and an enquiry form with Dublin and Mumbai contact details.">
+<meta name="description" content="Foundrly Business Consultancy: indenting agent for the import and export of non-ferrous metals. Copper, aluminium, brass, zinc, lead and nickel. Offices in Dublin and Mumbai.">
+<link rel="icon" href="assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ivory: #f7f4ef;
+  --paper: #fffdfa;
+  --ink: #1b1820;
+  --graphite: #24202a;
+  --aubergine: #3a2448;
+  --copper: #b8673a;
+  --purple: #5b2d86;
+  --purple-light: #c9a6ec;
+  --orange: #c95f22;
+  --orange-dark: #a94c18;
+  --copper-soft: #d89a6c;
+  --muted: #6b6570;
+  --muted-dark: #b3abb8;
+  --line: #e4ddd3;
+  --line-dark: #3a3440;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--ivory); color: var(--ink); font: 16px/1.65 Inter, system-ui, sans-serif; overflow-x: clip; }
+h1, h2 { color: var(--purple); }
+.dark h1, .dark h2 { color: var(--purple-light); }
+h1, h2, h3 { font-family: Sora, Inter, sans-serif; font-weight: 600; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+
+/* Header */
+header { position: sticky; top: 0; z-index: 20; background: rgba(247,244,239,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 72px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { width: 38px; height: 38px; }
+.brand b { font-family: Sora; font-weight: 600; font-size: 1.05rem; display: block; line-height: 1.1; }
+.brand small { color: var(--muted); font-size: .78rem; }
+.links { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; }
+.links a { text-decoration: none; color: var(--muted); font-size: .95rem; font-weight: 500; }
+.links a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; font: 500 .95rem Inter, sans-serif; text-decoration: none; border-radius: 2px; border: 1px solid var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.btn-dark { background: var(--ink); color: var(--ivory); }
+.btn-dark:hover { background: var(--copper); border-color: var(--copper); }
+.btn-orange { background: var(--orange); border-color: var(--orange); color: #fff; }
+.btn-orange:hover { background: var(--orange-dark); border-color: var(--orange-dark); }
+.btn-line { background: transparent; color: var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--ivory); }
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+
+/* Hero */
+.hero { padding: 72px 0 0; }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 48px; align-items: center; }
+.kicker { color: var(--copper); font-weight: 500; font-size: .95rem; margin-bottom: 20px; }
+.hero h1 { font-size: clamp(2.4rem, 4.8vw, 3.6rem); max-width: 15ch; }
+.hero .lede { color: var(--muted); font-size: 1.12rem; max-width: 52ch; margin: 24px 0 36px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-foot { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--line); margin-top: 72px; }
+.hero-foot div { padding: 22px 0; }
+.hero-foot div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.hero-foot b { font-family: Sora; font-weight: 500; display: block; }
+.hero-foot span { color: var(--muted); font-size: .92rem; }
+
+/* 3D logo */
+.stage { position: relative; aspect-ratio: 1; width: min(100%, 520px); margin-inline: auto; perspective: 1100px; cursor: pointer; }
+.stage::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, rgba(184,103,58,.14), transparent 65%); }
+.rig { position: absolute; inset: 0; transform-style: preserve-3d; }
+.piece { position: absolute; transform-style: preserve-3d; opacity: 0; will-change: transform, opacity; filter: drop-shadow(0 18px 22px rgba(27,24,32,.16)); }
+.piece img { width: 100%; height: 100%; }
+.stage.built .piece { opacity: 1; transition: transform 1.6s cubic-bezier(.16,.84,.24,1), opacity 1s ease; }
+
+/* Sections */
+section { padding: 112px 0; }
+.head { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; align-items: end; margin-bottom: 56px; }
+.head h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); }
+.head p { color: var(--muted); font-size: 1.05rem; max-width: 52ch; }
+.label { font-size: .9rem; color: var(--copper); font-weight: 500; margin-bottom: 14px; display: block; }
+
+/* Divisions */
+.divisions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px; }
+.division { background: var(--paper); border: 1px solid var(--line); display: flex; flex-direction: column; text-decoration: none; transition: border-color .25s; }
+.division:hover { border-color: var(--copper); }
+.division .body { padding: 32px; display: grid; gap: 12px; }
+.division h3 { font-size: 1.6rem; }
+.division p { color: var(--muted); }
+.division .more { color: var(--copper); font-weight: 500; margin-top: 6px; }
+
+/* Image slots */
+.ph { position: relative; margin: 0; background: linear-gradient(135deg, #2b2631, #3a2448 60%, #6e4030); overflow: hidden; }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph figcaption { position: absolute; left: 16px; bottom: 14px; right: 16px; color: rgba(255,255,255,.72); font-size: .8rem; }
+.ph.has-img figcaption { display: none; }
+.r-wide { aspect-ratio: 16/10; }
+.r-tall { aspect-ratio: 4/5; }
+
+/* Dark bands */
+.dark { background: var(--graphite); color: var(--ivory); }
+.dark .head p, .dark .muted { color: var(--muted-dark); }
+.split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 64px; align-items: start; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.4fr); gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
+.list li:last-child { border-bottom: 1px solid var(--line); }
+.dark .list li { border-color: var(--line-dark); }
+.list h3 { font-size: 1.08rem; font-weight: 500; }
+.list p { color: var(--muted); }
+.dark .list p { color: var(--muted-dark); }
+.metals { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.metals span { border: 1px solid var(--line-dark); padding: 6px 14px; font-size: .9rem; color: var(--muted-dark); }
+
+/* Process */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid var(--ink); }
+.steps div { padding: 28px 24px 0 0; }
+.steps h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.steps h3::before { content: ""; display: block; width: 10px; height: 10px; background: var(--copper); margin-bottom: 18px; }
+.steps p { color: var(--muted); }
+
+
+/* Contact */
+.contact { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 64px; }
+.details { display: grid; gap: 22px; margin-top: 36px; }
+.details b { display: block; font-weight: 500; color: var(--muted-dark); font-size: .88rem; }
+.details a { text-decoration: none; font-size: 1.05rem; overflow-wrap: anywhere; }
+.details a:hover { color: var(--copper-soft); }
+form { display: grid; gap: 18px; background: var(--paper); color: var(--ink); padding: 40px; }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+label { display: flex; flex-wrap: wrap; column-gap: 4px; row-gap: 8px; font-size: .9rem; font-weight: 500; }
+label :is(input, select, textarea) { flex-basis: 100%; }
+label i { color: var(--copper); font-style: normal; }
+label em { color: var(--muted); font-style: normal; font-weight: 400; }
+input, select, textarea { font: 16px Inter, sans-serif; color: var(--ink); background: var(--ivory); border: 1px solid var(--line); border-radius: 2px; padding: 13px 14px; min-height: 48px; width: 100%; }
+textarea { resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--copper); box-shadow: 0 0 0 3px rgba(184,103,58,.15); }
+.was-validated :invalid { border-color: #b3261e; }
+.note { font-size: .85rem; color: var(--muted); }
+.status { font-size: .95rem; padding: 14px 16px; background: #f1ebe3; border-left: 3px solid var(--copper); display: none; }
+.status.show { display: block; }
+
+footer { background: var(--ink); color: var(--muted-dark); border-top: 1px solid var(--line-dark); padding: 36px 0; font-size: .9rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .links { display: none; }
+  .hero-grid, .head, .split, .contact { grid-template-columns: minmax(0,1fr); gap: 36px; }
+  .hero-grid .stage { order: -1; width: min(80%, 380px); }
+  .divisions { grid-template-columns: minmax(0,1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 32px; }
+  section { padding: 80px 0; }
+}
+@media (max-width: 600px) {
+  .row, .list li { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .row { gap: 18px; }
+  .hero-foot { grid-template-columns: minmax(0,1fr); }
+  .hero-foot div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .steps { grid-template-columns: minmax(0,1fr); }
+  form { padding: 24px; }
+  .brand small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .piece, .stage.built .piece { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#top" class="brand">
+      <img src="assets/logo-mark.png" alt="">
+      <span><b>Foundrly</b><small>Business Consultancy</small></span>
+    </a>
+    <ul class="links">
+      <li><a href="#metals">Metals trade</a></li>
+      <li><a href="#delivery">Inspection and delivery</a></li>
+      <li><a href="#approach">Approach</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-dark">Enquire</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">Foundrly Business Consultancy</p>
+          <h1>Trusted metals trade. Growth starts here.</h1>
+          <p class="lede">We help businesses buy and sell non-ferrous metals across borders. As your indenting agent, we find the right counterparty, agree clear terms and see every shipment through to delivery.</p>
+          <div class="cta">
+            <a href="#metals" class="btn btn-orange">Metals trade</a>
+            <a href="#contact" class="btn btn-line">Send an enquiry</a>
+          </div>
+        </div>
+        <div class="stage" id="stage" role="img" aria-label="Foundrly logo">
+          <div class="rig" id="rig"></div>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <div><b>Non-ferrous metals</b><span>Import and export indenting</span></div>
+        <div><b>Buyers and sellers</b><span>Verified counterparties in Europe and India</span></div>
+        <div><b>Dublin and Mumbai</b><span>Serving clients across Europe and India</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="label">What we do</span><h2>One focus: non-ferrous metals.</h2></div>
+        <p>We work on both sides of the trade, representing buyers and sellers with clear advice, careful execution and long-term relationships.</p>
+      </div>
+      <div class="divisions">
+        <a class="division" href="#metals">
+          <figure class="ph r-wide" data-src="images/trade-port.jpg"><figcaption>Trader checking a copper ingot at the port</figcaption></figure>
+          <div class="body">
+            <h3>For buyers</h3>
+            <p>We source copper, aluminium, brass and other non-ferrous metals from reliable suppliers, matched to your grade, volume and timeline.</p>
+            <span class="more">How we source →</span>
+          </div>
+        </a>
+        <a class="division" href="#metals">
+          <figure class="ph r-wide" data-src="images/scrap-yard.jpg"><figcaption>Sorting brass fittings and copper wire at a scrap yard</figcaption></figure>
+          <div class="body">
+            <h3>For sellers</h3>
+            <p>We introduce scrap and ingot suppliers to qualified buyers abroad and help agree terms that work for both sides.</p>
+            <span class="more">How we match →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="metals" class="dark">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="label">Metals trade</span><h2>Non-ferrous indenting, from enquiry to delivery.</h2></div>
+        <p>As an indenting agent, we represent your interests between buyer and seller, finding the right counterparty, aligning on specification and price, and keeping every step on track.</p>
+      </div>
+      <div class="split">
+        <div>
+          <figure class="ph r-tall" data-src="images/inspection.jpg"><figcaption>Inspector testing aluminium ingots</figcaption></figure>
+          <div class="metals" aria-label="Metals we handle">
+            <span>Copper</span><span>Aluminium</span><span>Brass</span><span>Zinc</span><span>Lead</span><span>Nickel</span>
+          </div>
+        </div>
+        <ul class="list">
+          <li><h3>Sourcing</h3><p>We identify reliable suppliers of scrap, ingots and semi-finished material that match your grade, volume and timeline.</p></li>
+          <li><h3>Buyer matching</h3><p>We introduce sellers to qualified buyers and help agree terms that work for both sides.</p></li>
+          <li><h3>Specification and quality</h3><p>We align on grades, assays and inspection before contracts are signed.</p></li>
+          <li><h3>Pricing and terms</h3><p>We help both sides agree price, payment terms and delivery schedules in line with market rates.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="delivery">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="label">Inspection and delivery</span><h2>Every shipment checked, documented and followed through.</h2></div>
+        <p>A deal is only as good as what arrives. We stay involved after the contract is signed, so quality, paperwork and logistics stay on track.</p>
+      </div>
+      <div class="split">
+        <ul class="list">
+          <li><h3>Pre-shipment inspection</h3><p>We arrange independent inspection and assays so the material matches the agreed specification.</p></li>
+          <li><h3>Documentation</h3><p>We coordinate contracts, letters of credit, shipping documents and import and export paperwork.</p></li>
+          <li><h3>Loading and shipping</h3><p>We follow each container from loading to departure and share updates with both parties.</p></li>
+          <li><h3>Arrival and settlement</h3><p>We stay with the deal until the material is received and payment is complete.</p></li>
+        </ul>
+        <figure class="ph r-tall" data-src="images/loading.jpg"><figcaption>Supervisor overseeing ingots being loaded into a container</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="label">Approach</span><h2>How we work with you.</h2></div>
+        <p>The same disciplined process guides every engagement, from a first enquiry to a repeat contract.</p>
+      </div>
+      <div class="steps">
+        <div><h3>Understand</h3><p>We start with your goals, your market and the outcome you need.</p></div>
+        <div><h3>Plan</h3><p>We set out a clear scope, timeline and cost before work begins.</p></div>
+        <div><h3>Deliver</h3><p>We carry out the work with regular, straightforward updates.</p></div>
+        <div><h3>Support</h3><p>We stay available after delivery and build on what works.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="contact" class="dark">
+    <div class="wrap contact">
+      <div>
+        <span class="label">Contact</span>
+        <h2 style="font-size:clamp(2rem,3.6vw,2.8rem)">Start a conversation.</h2>
+        <p class="muted" style="margin-top:18px;max-width:44ch">Tell us about your requirement and the right person from our team will respond within one business day.</p>
+        <div class="details">
+          <div><b>Email</b><a href="mailto:founderlybusinessconsultancy@gmail.com">founderlybusinessconsultancy@gmail.com</a></div>
+          <div><b>Phone</b><a href="tel:+353899630225">+353 89 963 0225</a></div>
+          <div><b>Offices</b><span>Dublin, Ireland · Mumbai, India</span></div>
+        </div>
+      </div>
+      <form id="enquiry" novalidate>
+        <div class="row">
+          <label for="f-name">Full name <i>*</i><input id="f-name" name="name" required autocomplete="name"></label>
+          <label for="f-company">Company <i>*</i><input id="f-company" name="company" required autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label for="f-email">Email <i>*</i><input id="f-email" type="email" name="email" required autocomplete="email"></label>
+          <label for="f-phone">Contact number <i>*</i><input id="f-phone" type="tel" name="phone" required autocomplete="tel" pattern="[+0-9 ()\-]{7,}"></label>
+        </div>
+        <label for="f-interest">I'm interested in <i>*</i>
+          <select id="f-interest" name="interest" required>
+            <option value="" selected disabled>Select an option</option>
+            <optgroup label="Metals trade">
+              <option>Buying non-ferrous metals</option>
+              <option>Selling non-ferrous metals</option>
+              <option>Import and export support</option>
+            </optgroup>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label for="f-message">Message <em>(optional)</em><textarea id="f-message" name="message" rows="4"></textarea></label>
+        <p class="note"><i style="color:var(--copper);font-style:normal">*</i> Required</p>
+        <button class="btn btn-dark" type="submit">Send enquiry</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Foundrly Business Consultancy · Dublin · Mumbai</span>
+    <span>Growth starts here.</span>
+  </div>
+</footer>
+
+<script>
+{
+  // Image slots: load each picture if it exists, otherwise keep the placeholder
+  for (const f of document.querySelectorAll('.ph[data-src]')) {
+    const img = new Image();
+    img.alt = '';
+    img.onload = () => { f.prepend(img); f.classList.add('has-img'); };
+    img.src = f.dataset.src;
+  }
+
+  // Logo pieces: position in % of the square stage, depth for 3D, and a starting scatter
+  const pieces = [
+    { src: 'p1',   l: 29.1, t: 7.8,  w: 46.5, h: 32.9, z: 20,  from: [-260, -220, 380, -40, 30] },
+    { src: 'p2',   l: 52.5, t: 18.3, w: 35.0, h: 20.1, z: 35,  from: [300, -240, 260, 25, -40] },
+    { src: 'p3',   l: 61.4, t: 28.2, w: 28.8, h: 45.3, z: 15,  from: [340, 120, -200, -30, 60] },
+    { src: 'p4',   l: 23.4, t: 57.1, w: 20.8, h: 21.1, z: 40,  from: [-320, 200, 300, 45, -30] },
+    { src: 'p5',   l: 16.0, t: 60.4, w: 63.9, h: 31.2, z: 10,  from: [60, 300, -260, -35, -50] },
+    { src: 'text', l: 9.8,  t: 42.4, w: 58.8, h: 15.2, z: 55,  from: [0, 0, 600, 0, 0] }
+  ];
+  const stage = document.getElementById('stage');
+  const rig = document.getElementById('rig');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  rig.innerHTML = pieces.map(p =>
+    `<div class="piece" style="left:${p.l}%;top:${p.t}%;width:${p.w}%;height:${p.h}%"><img src="assets/logo-${p.src}.webp" alt=""></div>`
+  ).join('');
+  const els = [...rig.children];
+
+  const scatter = () => els.forEach((el, i) => {
+    const [x, y, z, rx, ry] = pieces[i].from;
+    el.style.transition = 'none';
+    el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  const build = () => els.forEach((el, i) => {
+    el.style.transition = '';
+    el.style.transitionDelay = `${i * 0.12}s`;
+    el.style.transform = `translateZ(${pieces[i].z}px)`;
+  });
+  const play = () => {
+    stage.classList.remove('built');
+    scatter();
+    void rig.offsetWidth;
+    requestAnimationFrame(() => { stage.classList.add('built'); build(); });
+  };
+
+  // Gentle idle rotation plus a tilt that follows the pointer
+  let tx = 0, ty = 0, cx = 0, cy = 0, hover = false;
+  const t0 = performance.now();
+  const tick = now => {
+    const idle = hover ? 0 : Math.sin((now - t0) / 2600) * 14;
+    cx += (idle + tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    rig.style.transform = `rotateY(${cx}deg) rotateX(${cy}deg)`;
+    requestAnimationFrame(tick);
+  };
+  stage.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect();
+    hover = true;
+    tx = ((e.clientX - r.left) / r.width - 0.5) * 30;
+    ty = -((e.clientY - r.top) / r.height - 0.5) * 24;
+  });
+  stage.addEventListener('pointerleave', () => { hover = false; tx = 0; ty = 0; });
+  stage.addEventListener('click', () => { if (!still) play(); });
+
+  if (still) {
+    stage.classList.add('built');
+    els.forEach((el, i) => el.style.transform = `translateZ(${pieces[i].z}px)`);
+  } else {
+    play();
+    requestAnimationFrame(tick);
+  }
+
+  // Enquiry form: every field except Message is required
+  const form = document.getElementById('enquiry');
+  const status = document.getElementById('status');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    form.classList.add('was-validated');
+    if (!form.checkValidity()) {
+      form.querySelector(':invalid').focus();
+      status.textContent = 'Please fill in all required fields.';
+      status.classList.add('show');
+      return;
+    }
+    const d = Object.fromEntries(new FormData(form));
+    const to = 'founderlybusinessconsultancy@gmail.com';
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    status.textContent = 'Sending your enquiry…';
+    status.classList.add('show');
+    // Sent to the inbox by FormSubmit (formsubmit.co); no email app is opened
+    fetch('https://formsubmit.co/ajax/' + to, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Website enquiry: ' + d.interest + ' (' + d.company + ')',
+        _replyto: d.email,
+        _template: 'table',
+        _captcha: 'false',
+        'Full name': d.name, 'Company': d.company, 'Email': d.email,
+        'Contact number': d.phone, 'Interested in': d.interest, 'Message': d.message || ''
+      })
+    })
+      .then(r => r.json())
+      .then(j => {
+        if (String(j.success) !== 'true') throw new Error(j.message || 'Not sent');
+        form.reset();
+        form.classList.remove('was-validated');
+        status.textContent = 'Thank you. Your enquiry has been sent and we will reply within one business day.';
+      })
+      .catch(() => {
+        status.textContent = 'Sorry, your enquiry could not be sent just now. Please try again in a moment.';
+      })
+      .finally(() => { btn.disabled = false; });
+  });
+}
+</script>
+</body>
+</html>
